@@ -1,0 +1,361 @@
+\documentclass[10pt, a4paper]{article}
+\usepackage{graphicx}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot,
+    top=0.6 cm,
+    bottom=0.6 cm,
+    left=1 cm,
+    right=1 cm,
+    footskip=0.50 cm,
+]{geometry}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[dvipsnames]{xcolor}
+\definecolor{primaryColor}{RGB}{0,0,0}
+\definecolor{secondaryColor}{RGB}{30,50,100}
+
+\usepackage{enumitem}
+\usepackage{fontawesome5}
+\usepackage{amsmath}
+\usepackage[
+    pdftitle={CV},
+    pdfauthor={Yassine ERRADOUANI},
+    pdfcreator={LaTeX with Overleaf},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref}
+\usepackage[pscoord]{eso-pic}
+\usepackage{calc}
+\usepackage{bookmark}
+\usepackage{lastpage}
+\usepackage{changepage}
+\usepackage{paracol}
+\usepackage{ifthen}
+\usepackage{needspace}
+\usepackage{iftex}
+
+% Ensure that generate pdf is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[T1]{fontenc}
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+\usepackage{charter}
+
+% Some settings:
+\raggedright
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt}
+\pagestyle{empty}
+\setcounter{secnumdepth}{0}
+\setlength{\parindent}{0pt}
+\setlength{\topskip}{0pt}
+\setlength{\columnsep}{0.15cm}
+\pagenumbering{gobble}
+
+\titleformat{\section}
+  {\needspace{4\baselineskip}\color{primaryColor}\bfseries\large}
+  {}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{-1pt}{0.3 cm}{0.2 cm}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\small$\bullet$}}$}
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=0 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0.10 cm,
+        parsep=0.10 cm,
+        partopsep=0pt,
+        itemsep=0pt,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{0 cm + 0.00001 cm}{0 cm + 0.00001 cm}
+}{
+    \end{adjustwidth}
+}
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.5 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{threecolentry}[3][]{
+    \onecolentry
+    \def\thirdColumn{#3}
+    \setcolumnwidth{, \fill, 4.5 cm}
+    \begin{paracol}{3}
+    {\raggedright #2} \switchcolumn
+}{
+    \switchcolumn \raggedleft \thirdColumn
+    \end{paracol}
+    \endonecolentry
+}
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+}
+
+\newcommand{\placelastupdatedtext}{
+  \AddToShipoutPictureFG*{
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in September 2024}\hspace{\widthof{Last updated in September 2024}}
+    }}}%
+  }%
+}
+
+\let\hrefWithoutArrow\href
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{$|$}
+
+    \begin{center}
+
+\begin{minipage}[c]{0.74\textwidth}
+    \begin{header}
+        \fontsize{25 pt}{25 pt}\selectfont ERRADOUANI Yassine\\
+        \fontsize{12 pt}{12 pt}\selectfont AI \& Data Engineer
+
+        \vspace{5 pt}
+        \color{primaryColor}
+        \normalsize
+
+        \mbox{\faMapMarker* \; Agadir (Open to relocation)}%
+        \kern 5pt%
+        \AND%
+        \kern 5pt%
+        \mbox{\faEnvelope \; \hrefWithoutArrow{mailto:hello@yerradouani.me}{hello@yerradouani.me}}%
+        \kern 5pt%
+        \AND%
+        %\\
+
+\kern 5pt%
+\AND%
+\kern 5pt%
+\mbox{\faGithub \; \hrefWithoutArrow{https://github.com/yassnemo}{Github}}%
+\kern 5pt%
+\AND%
+\kern 5pt%
+\mbox{\faLinkedin \; \hrefWithoutArrow{https://www.linkedin.com/in/yassine-erradouani}{Linkedin}}%
+\kern 5pt%
+\AND%
+\kern 5pt%
+\mbox{\faGlobe \; \hrefWithoutArrow{https://www.yerradouani.me}{Website}}%
+    \end{header}
+\end{minipage}
+\hfill
+\begin{minipage}[c]{0.18\textwidth}
+    \includegraphics[width=3.41cm,height=30cm,keepaspectratio]{profile.png} %
+\end{minipage}%
+\end{center}
+
+\vspace{0.05 cm}
+
+% =======================
+% ORDRE : Summary -> Professional Exprience -> Education -> others...
+% =======================
+
+
+% ====================================================================================================
+% Summary 
+% ====================================================================================================
+
+
+\section{Summary}
+\vspace{0.2 cm}
+
+{An analytical and proactive AI \& data engineer who brings structure to complex problems and evolving business needs. Practical and thoughtful, building scalable data pipelines and reliable, ML-ready solutions.}
+
+% ====================================================================================================
+% Professional Exprience 
+% ====================================================================================================
+
+\section{Professional Experience}
+
+\vspace{0.2 cm}
+    \begin{twocolentry}{Jan – Sept 2026}
+        \textcolor{secondaryColor}{\textbf{Data \& AI Engineer}} – Phaxel, Casablanca
+    \end{twocolentry}
+    \vspace{0.1 cm}
+        \begin{highlights}
+            \item Optimized data warehouse architecture and indexing for large-scale datasets, reducing query latency by 30\% and improving data access for analytics and ML use cases.
+            \item Engineered automated data observability and robust error-handling frameworks for critical ETL/ELT workflows, cutting pipeline downtime by 25\% and ensuring strict compliance tracking.
+            \item Restructured target schemas and materialized views across core production databases, boosting data processing throughput and reducing cloud compute costs by 15\%.
+        \end{highlights}
+        
+\vspace{0.3 cm}
+
+    \begin{twocolentry}{Jun – Nov 2025}
+        \textcolor{secondaryColor}{\textbf{Junior Data Engineer}} – TechStride Solutions, Agadir
+    \end{twocolentry}
+    
+\vspace{0.1 cm}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Engineered automated ETL pipelines using SSIS packages to ingest, clean, and structure raw data.
+            \item Restructured database schemas and implemented indexing strategies to optimize query performance and ensure high-throughput data processing.
+            \item Developed validation scripts on large-scale datasets to ensure data integrity and reliable pipeline execution.
+        \end{highlights}
+    \end{onecolentry}
+
+\vspace{0.3 cm}
+
+    \begin{twocolentry}{Jul – Oct 2024}
+        \textcolor{secondaryColor}{\textbf{Data Engineering Intern}} – Sofresh Agricole, Agadir
+    \end{twocolentry}
+    
+\vspace{0.1 cm}
+
+    \begin{onecolentry}
+        \begin{highlights}
+            \item Automated data pipelines for collection, cleansing, and analysis, replacing manual data entry from source documents.
+        
+            \item Shadowed senior engineers to observe data workflows, gaining hands-on exposure to industry-standard data architecture.
+        \end{highlights}
+    \end{onecolentry}
+
+% Education Section ********************************************************************************
+
+\section{Education}
+
+\vspace{0.1 cm}
+
+    \textcolor{secondaryColor}
+    {\textbf{Master's in Computer Science for Distributed Systems and Digital Innovation},} 
+    \hfill \textit{Sept 2024 -- Jun 2026} 
+    \\
+    \textit{University Ibn Zohr, Agadir} 
+    
+    \vspace{0.2 cm}
+    
+        \textcolor{secondaryColor}{\textbf{Bachelor’s Degree in Mathematics and Computer Science (SMI)},} 
+    \hfill \textit{Sept 2021 - Jun 2024} \\
+    \textit{University Ibn Zohr, Agadir} 
+
+\vspace{0.2 cm}
+
+    \begin{twocolentry}{}
+        \textcolor{secondaryColor}
+        {\textbf{Baccalaureate — Mathematical Sciences A},} AL-Fath High School, Agadir
+    \end{twocolentry}
+
+% Education Section ********************************************************************************
+
+\section{Technical Skills}
+\vspace{0.2cm}
+
+    \begin{onecolentry}
+    \renewcommand{\arraystretch}{1.4}
+    
+        \begin{tabular}{
+                @{}
+                p{0.47\textwidth}
+                @{\hspace{0.015\textwidth}\vrule\hspace{0.015\textwidth}}
+                p{0.47\textwidth}
+                @{}
+            }
+            
+            \textcolor{secondaryColor}{\textbf{Data Engineering:}}
+            Spark, Airflow, Kafka, dbt, Hadoop
+            &
+            \textcolor{secondaryColor}{\textbf{AI/ML \& Analytics:}}
+            MLflow, FastAPI, Streamlit
+            \\
+            
+            \textcolor{secondaryColor}{\textbf{Databases \& Storage:}}
+            BigQuery, PostgreSQL, MongoDB, Redis, MinIO
+            &
+            \textcolor{secondaryColor}{\textbf{Cloud \& DevOps:}}
+            AWS, GCP, Terraform, Kubernetes (k3s), Docker, Git, CI/CD
+            \\
+            
+            \textcolor{secondaryColor}{\textbf{Languages:}}
+            Python, SQL, Scala
+            &
+            \\
+        
+        \end{tabular}
+    \end{onecolentry}
+
+
+
+
+\section{Certifications}
+
+\vspace{0.2 cm}
+
+    \begin{onecolentry} \href{https://www.coursera.org/account/accomplishments/verify/IY7ZH898U9CP}
+    {Microsoft Fabric Data Engineer} \hfill | \hfill \href{https://savanna.alxafrica.com/certificates/BcMe5GEf8r}
+    {ALX Data Science} \hfill | \hfill \href{https://www.coursera.org/account/accomplishments/specialization/F97RXO11QI47}
+    {Machine Learning Specialization}
+    \end{onecolentry}
+
+
+\section{Soft Skills}
+
+\vspace{0.2 cm}
+
+    \begin{onecolentry}
+        {Autonomous} \hfill | \hfill
+        {Resourceful} \hfill | \hfill
+        {Accountable} \hfill | \hfill
+        {Responsible} \hfill | \hfill
+        {Team player} \hfill | \hfill
+        {Fast Learner} \hfill | \hfill
+        {Continuous Learner} 
+    \end{onecolentry}
+
+
+\section{Languages}
+
+\vspace{0.2 cm}
+
+    \begin{onecolentry}
+    
+        {English (C1 Certified)} 
+        \hfill | \hfill
+        {French (Spoken and Written)} 
+        \hfill | \hfill
+        {Arabic (Native)}
+     
+    \end{onecolentry}
+
+\end{document} 
+ 
